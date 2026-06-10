@@ -1,0 +1,149 @@
+{
+  "skill_name": "sf-schema-blueprint",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Hey, I need to build a demo for a manufacturing company. The buyer is the VP of Service Operations and their main pain point is they can't track equipment downtime or predict when machines will need maintenance. They need to be able to see real-time equipment health across all customer sites and automatically schedule preventive maintenance. Can you help me design the data model?",
+      "expected_output": "A comprehensive schema blueprint with: standard objects (Account for customers, Asset for equipment, Work Order/Service Appointment for maintenance), custom fields on Asset (Health Score, Last Maintenance Date, Next Service Due), possibly a custom object for Equipment Readings/Telemetry, relationships between Asset->Work Order->Service Appointment, and an LWC dashboard showing equipment health KPIs, a map or list of at-risk assets, and upcoming maintenance schedule. Should include Chart.js visualizations and SLDS2 layout.",
+      "files": [],
+      "assertions": [
+        {
+          "name": "Has Required Sections",
+          "description": "Document contains all 5 required sections: Demo Narrative, Standard Objects Used, Custom Objects Required, Required Relationships, LWC Specification"
+        },
+        {
+          "name": "Demo Narrative Quality",
+          "description": "Demo Narrative is 2-3 sentences and includes: company name, persona name/role, problem, action, and outcome"
+        },
+        {
+          "name": "Standard Objects Have Custom Fields",
+          "description": "If standard objects are listed, they include at least one custom field with proper API naming (ends in __c)"
+        },
+        {
+          "name": "Custom Objects Have API Names",
+          "description": "All custom objects have both Label and API Name specified, and API names end with __c"
+        },
+        {
+          "name": "Fields Have Complete Specs",
+          "description": "Field tables include all required columns with no empty/placeholder values"
+        },
+        {
+          "name": "Relationships Are Explicit",
+          "description": "Relationship table specifies Lookup vs Master-Detail and includes Child Relationship Names"
+        },
+        {
+          "name": "LWC Has ASCII Diagram",
+          "description": "LWC section includes ASCII art layout diagram showing page structure"
+        },
+        {
+          "name": "LWC Has Design Tokens",
+          "description": "LWC spec includes Design Tokens table with colors, fonts, spacing"
+        },
+        {
+          "name": "LWC Has Interaction Model",
+          "description": "Includes table mapping user actions to component responses"
+        },
+        {
+          "name": "Proper Markdown Formatting",
+          "description": "Uses proper markdown with tables, code blocks, consistent heading levels"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I'm working on a church demo (Grace is a new volunteer, care groups, etc). Industry is religious organization / church. The buyer persona is the Senior Pastor or Ministry Director. Pain point: they can't track volunteer engagement or small group (care group) attendance — everything is in spreadsheets. Core requirements: (1) manage volunteer applications and background checks, (2) track care group membership and meeting attendance. I already have some reference files in the references folder you should look at.",
+      "expected_output": "A schema blueprint that uses NPSP Person Accounts, extends Nonprofit Cloud objects (Application Form, Person Examination, Job Position), creates custom objects for Care Group, Care Group Member, Care Group Meeting, Care Group Attendance. Should include a Ministry Engagement Command Center LWC with a Kanban board for volunteer pipeline and Care Group health metrics. Should reference the existing church-demo.md file in references for formatting consistency.",
+      "files": ["references/church-demo.md"],
+      "assertions": [
+        {
+          "name": "Has Required Sections",
+          "description": "Document contains all 5 required sections: Demo Narrative, Standard Objects Used, Custom Objects Required, Required Relationships, LWC Specification"
+        },
+        {
+          "name": "Demo Narrative Quality",
+          "description": "Demo Narrative is 2-3 sentences and includes: company name, persona name/role, problem, action, and outcome"
+        },
+        {
+          "name": "Standard Objects Have Custom Fields",
+          "description": "If standard objects are listed, they include at least one custom field with proper API naming (ends in __c)"
+        },
+        {
+          "name": "Custom Objects Have API Names",
+          "description": "All custom objects have both Label and API Name specified, and API names end with __c"
+        },
+        {
+          "name": "Fields Have Complete Specs",
+          "description": "Field tables include all required columns with no empty/placeholder values"
+        },
+        {
+          "name": "Relationships Are Explicit",
+          "description": "Relationship table specifies Lookup vs Master-Detail and includes Child Relationship Names"
+        },
+        {
+          "name": "LWC Has ASCII Diagram",
+          "description": "LWC section includes ASCII art layout diagram showing page structure"
+        },
+        {
+          "name": "LWC Has Design Tokens",
+          "description": "LWC spec includes Design Tokens table with colors, fonts, spacing"
+        },
+        {
+          "name": "LWC Has Interaction Model",
+          "description": "Includes table mapping user actions to component responses"
+        },
+        {
+          "name": "Proper Markdown Formatting",
+          "description": "Uses proper markdown with tables, code blocks, consistent heading levels"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "ok so we're pitching to a real estate brokerage, the CTO is the buyer, and they're frustrated that agents don't have visibility into which properties are getting traction vs sitting stale. they want to see property views, showing activity, agent performance on a dashboard. need to track properties listings showings offers closings. also they want AI to help prioritize hot leads",
+      "expected_output": "A schema blueprint with: Account (for buyers/sellers), Contact, custom objects like Property__c, Showing__c, Offer__c. Custom fields on Property for listing status, days on market, view count, showing count. Should include Lead object extensions for lead scoring. LWC should be a real estate command center with property performance charts (days on market distribution, showing-to-offer conversion), a hot properties table with AI-generated scores, and an agent leaderboard. Should match the casual tone of the input but produce a formal, detailed blueprint.",
+      "files": [],
+      "assertions": [
+        {
+          "name": "Has Required Sections",
+          "description": "Document contains all 5 required sections: Demo Narrative, Standard Objects Used, Custom Objects Required, Required Relationships, LWC Specification"
+        },
+        {
+          "name": "Demo Narrative Quality",
+          "description": "Demo Narrative is 2-3 sentences and includes: company name, persona name/role, problem, action, and outcome"
+        },
+        {
+          "name": "Standard Objects Have Custom Fields",
+          "description": "If standard objects are listed, they include at least one custom field with proper API naming (ends in __c)"
+        },
+        {
+          "name": "Custom Objects Have API Names",
+          "description": "All custom objects have both Label and API Name specified, and API names end with __c"
+        },
+        {
+          "name": "Fields Have Complete Specs",
+          "description": "Field tables include all required columns with no empty/placeholder values"
+        },
+        {
+          "name": "Relationships Are Explicit",
+          "description": "Relationship table specifies Lookup vs Master-Detail and includes Child Relationship Names"
+        },
+        {
+          "name": "LWC Has ASCII Diagram",
+          "description": "LWC section includes ASCII art layout diagram showing page structure"
+        },
+        {
+          "name": "LWC Has Design Tokens",
+          "description": "LWC spec includes Design Tokens table with colors, fonts, spacing"
+        },
+        {
+          "name": "LWC Has Interaction Model",
+          "description": "Includes table mapping user actions to component responses"
+        },
+        {
+          "name": "Proper Markdown Formatting",
+          "description": "Uses proper markdown with tables, code blocks, consistent heading levels"
+        }
+      ]
+    }
+  ]
+}

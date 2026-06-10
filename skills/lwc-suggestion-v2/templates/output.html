@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LWC Suggestions — {{ACCOUNT_NAME}} — {{TIMESTAMP}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ---------- Impeccable design system — OKLCH, tinted neutrals, asymmetric layout ---------- */
+  :root {
+    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-body: 'Bricolage Grotesque', system-ui, sans-serif;
+
+    /* OKLCH palette — tinted toward deep navy brand hue (260deg) */
+    --bg: oklch(0.97 0.006 260);
+    --surface: oklch(1.0 0.0 0);
+    --surface-raised: oklch(0.99 0.004 260);
+    --border: oklch(0.88 0.012 260);
+    --border-subtle: oklch(0.92 0.008 260);
+
+    --ink: oklch(0.18 0.02 260);
+    --ink-secondary: oklch(0.38 0.025 260);
+    --ink-muted: oklch(0.55 0.02 260);
+
+    --accent: oklch(0.52 0.18 265);
+    --accent-surface: oklch(0.95 0.04 265);
+    --accent-strong: oklch(0.42 0.2 265);
+
+    --good: oklch(0.55 0.15 155);
+    --good-surface: oklch(0.94 0.04 155);
+    --warn: oklch(0.58 0.14 70);
+    --warn-surface: oklch(0.95 0.04 70);
+    --bad: oklch(0.5 0.16 25);
+    --bad-surface: oklch(0.94 0.04 25);
+
+    --creative: oklch(0.52 0.16 310);
+    --creative-surface: oklch(0.95 0.04 310);
+
+    --shadow-sm: 0 1px 2px oklch(0.18 0.02 260 / 0.04);
+    --shadow-md: 0 4px 12px oklch(0.18 0.02 260 / 0.06), 0 1px 3px oklch(0.18 0.02 260 / 0.04);
+    --shadow-lg: 0 8px 32px oklch(0.18 0.02 260 / 0.08), 0 2px 6px oklch(0.18 0.02 260 / 0.03);
+
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+
+    /* Spacing scale — 4pt base */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 48px;
+    --space-3xl: 64px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  main {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: var(--space-2xl) var(--space-lg) var(--space-3xl);
+  }
+
+  /* Type scale — 1.3 ratio, display font for headings */
+  h1, h2, h3, h4 { font-family: var(--font-display); color: var(--ink); margin: 0; }
+  h1 { font-size: clamp(1.5rem, 2vw + 0.5rem, 1.8rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+  h2 { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); }
+  h3 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
+  h4 { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); }
+
+  /* Header — asymmetric grid layout with oversized title */
+  .header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg) var(--space-xl);
+    margin-bottom: var(--space-lg);
+    box-shadow: var(--shadow-md);
+  }
+  .header-top {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: var(--space-lg);
+  }
+  .header h1 { margin-bottom: var(--space-xs); }
+  .header-subtitle { margin: 4px 0 0; color: var(--ink-muted); font-size: 13px; }
+  .header-meta {
+    display: flex; flex-wrap: wrap; gap: var(--space-sm);
+    font-size: 12.5px; color: var(--ink-muted);
+  }
+  .meta-chip {
+    padding: 3px 10px;
+    background: var(--surface-raised);
+    border: 1px solid var(--border-subtle);
+    border-radius: 99px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+  .meta-chip b { color: var(--ink-secondary); font-weight: 500; }
+
+  /* Gap warnings — no left-stripe (impeccable bans border-left accents), use background tint + icon */
+  .gap-warning {
+    background: var(--warn-surface);
+    padding: var(--space-sm) var(--space-md);
+    margin-top: var(--space-md);
+    border-radius: var(--radius-sm);
+    color: oklch(0.35 0.08 70);
+    font-size: 13px;
+    display: flex; align-items: center; gap: var(--space-sm);
+  }
+  .gap-warning::before { content: "\26A0"; font-size: 15px; flex-shrink: 0; }
+
+  /* Working-set panel */
+  details.working-set {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-xl);
+    box-shadow: var(--shadow-sm);
+  }
+  details.working-set > summary {
+    padding: var(--space-md) var(--space-lg);
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 13.5px;
+    color: var(--ink-secondary);
+    letter-spacing: 0.01em;
+    list-style: none;
+    user-select: none;
+  }
+  details.working-set > summary::-webkit-details-marker { display: none; }
+  details.working-set > summary::before {
+    content: "\25B8";
+    display: inline-block;
+    margin-right: var(--space-sm);
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  details.working-set[open] > summary::before { transform: rotate(90deg); }
+  .ws-body { padding: var(--space-xs) var(--space-lg) var(--space-lg); border-top: 1px solid var(--border-subtle); }
+  .ws-section { margin-top: var(--space-lg); }
+  .ws-section h4 { margin-bottom: var(--space-sm); }
+
+  .pain-list, .lwc-list, .field-list { list-style: none; padding: 0; margin: 0; }
+  .pain-list li, .lwc-list li {
+    padding: var(--space-sm) 0;
+    border-bottom: 1px dashed var(--border-subtle);
+    font-size: 13.5px;
+  }
+  .pain-list li:last-child, .lwc-list li:last-child { border-bottom: 0; }
+  .pain-quote { font-style: italic; color: var(--ink-secondary); }
+  .pain-source { color: var(--ink-muted); font-size: 11.5px; margin-left: var(--space-sm); }
+  .skip-note { color: var(--ink-muted); font-style: italic; font-size: 13px; }
+  .field-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .field-pill {
+    padding: 3px 9px;
+    border-radius: 5px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    background: var(--surface-raised);
+    border: 1px solid var(--border-subtle);
+    color: var(--ink-secondary);
+  }
+  .field-pill.deployed::before { content: "\2705 "; }
+  .field-pill.blueprint { background: var(--warn-surface); border-color: oklch(0.85 0.05 70); }
+  .field-pill.blueprint::before { content: "\26A0\FE0F "; }
+
+  /* ============ Suggestion card — staggered entrance animation ============ */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-xl);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(12px);
+    animation: card-enter 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .card:nth-child(1) { animation-delay: 0.05s; }
+  .card:nth-child(2) { animation-delay: 0.1s; }
+  .card:nth-child(3) { animation-delay: 0.15s; }
+  .card:nth-child(4) { animation-delay: 0.2s; }
+  .card:nth-child(5) { animation-delay: 0.25s; }
+  .card:nth-child(6) { animation-delay: 0.3s; }
+  .card:nth-child(7) { animation-delay: 0.35s; }
+  .card:nth-child(8) { animation-delay: 0.4s; }
+  .card:nth-child(9) { animation-delay: 0.45s; }
+  .card:nth-child(10) { animation-delay: 0.5s; }
+
+  @keyframes card-enter {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-header {
+    padding: var(--space-md) var(--space-lg);
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+  }
+  .card-title { display: flex; align-items: baseline; gap: var(--space-sm); flex-wrap: wrap; }
+  .card-num {
+    font-family: var(--font-mono);
+    color: var(--ink-muted);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .card-name {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .pattern-tag {
+    font-size: 11.5px;
+    padding: 3px 9px;
+    border-radius: 5px;
+    background: var(--accent-surface);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-weight: 500;
+  }
+  .bucket-tag {
+    font-size: 10.5px;
+    padding: 3px 9px;
+    border-radius: 5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-family: var(--font-mono);
+  }
+  .bucket-tag.foundational { background: var(--surface-raised); color: var(--ink-secondary); border: 1px solid var(--border); }
+  .bucket-tag.wow { background: var(--warn-surface); color: oklch(0.42 0.12 70); }
+  .bucket-tag.creative { background: var(--creative-surface); color: var(--creative); }
+  .bucket-tag.wildcard { background: var(--good-surface); color: var(--good); }
+  .complexity-tag {
+    font-size: 10.5px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    background: var(--surface-raised);
+    color: var(--ink-muted);
+    border: 1px solid var(--border-subtle);
+  }
+  .scores { display: flex; gap: 6px; flex-wrap: wrap; }
+  .score-badge {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    padding: 3px 8px;
+    border-radius: 5px;
+    background: var(--surface-raised);
+    color: var(--ink-secondary);
+    border: 1px solid var(--border-subtle);
+  }
+  .score-badge.total {
+    background: var(--ink);
+    color: var(--bg);
+    font-weight: 600;
+    border-color: var(--ink);
+  }
+
+  /* Mockup zone — tonal background per bucket */
+  .mockup-zone {
+    padding: var(--space-lg);
+    background: var(--surface-raised);
+    border-bottom: 1px solid var(--border-subtle);
+    min-height: 220px;
+  }
+  .mockup-zone.tone-foundational { background: oklch(0.975 0.005 260); }
+  .mockup-zone.tone-wow { background: oklch(0.97 0.01 70); }
+  .mockup-zone.tone-creative { background: oklch(0.97 0.01 310); }
+  .mockup-zone.tone-wildcard { background: oklch(0.97 0.008 155); }
+
+  /* Generic mockup primitives */
+  .mock-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: var(--space-md);
+    box-shadow: var(--shadow-sm);
+  }
+  .mock-row {
+    display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-sm) var(--space-md);
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 13px;
+  }
+  .mock-row:last-child { border-bottom: 0; }
+  .mock-grid { display: grid; gap: var(--space-sm); }
+  .mock-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .mock-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .mock-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .mock-tile {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: var(--space-md);
+    text-align: left;
+  }
+  .mock-tile-label {
+    font-size: 10.5px;
+    font-family: var(--font-mono);
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .mock-tile-value {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-top: 4px;
+    letter-spacing: -0.02em;
+  }
+  .mock-tile-delta { font-size: 12px; margin-top: 2px; font-family: var(--font-mono); }
+  .mock-tile-delta.up { color: var(--good); }
+  .mock-tile-delta.down { color: var(--bad); }
+  .mock-tile-delta.flat { color: var(--ink-muted); }
+  .mock-pill {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 500;
+    font-family: var(--font-mono);
+  }
+  .mock-pill.green { background: var(--good-surface); color: var(--good); }
+  .mock-pill.amber { background: var(--warn-surface); color: var(--warn); }
+  .mock-pill.red { background: var(--bad-surface); color: var(--bad); }
+  .mock-pill.gray { background: var(--surface-raised); color: var(--ink-secondary); }
+  .mock-bar { height: 5px; background: var(--surface-raised); border-radius: 99px; overflow: hidden; border: 1px solid var(--border-subtle); }
+  .mock-bar-fill { height: 100%; background: var(--accent); border-radius: 99px; }
+  .mock-kanban { display: flex; gap: var(--space-sm); overflow-x: auto; padding-bottom: var(--space-xs); }
+  .mock-kanban-col { flex: 0 0 200px; background: var(--surface-raised); border-radius: var(--radius-sm); padding: var(--space-sm); border: 1px solid var(--border-subtle); }
+  .mock-kanban-col h5 {
+    margin: 0 0 var(--space-sm);
+    font-size: 10.5px;
+    font-family: var(--font-mono);
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .mock-kanban-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: var(--space-sm);
+    margin-bottom: 6px;
+    font-size: 12.5px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Build hints panel */
+  .build-hints {
+    padding: var(--space-md) var(--space-lg);
+    border-bottom: 1px solid var(--border-subtle);
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 6px var(--space-md);
+    font-size: 13px;
+  }
+  .build-hints dt {
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    padding-top: 1px;
+  }
+  .build-hints dd { margin: 0; color: var(--ink); font-family: var(--font-mono); font-size: 12.5px; }
+  .build-hints dd.prose { font-family: var(--font-body); font-size: 13px; }
+  .build-hints dd.design-direction {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-style: italic;
+    color: var(--ink-secondary);
+  }
+
+  /* Why it's wow */
+  .why {
+    padding: var(--space-md) var(--space-lg);
+    color: var(--ink-secondary);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  /* Build-first banner */
+  .build-first {
+    background: var(--warn-surface);
+    border: 1px solid oklch(0.82 0.08 70);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg) var(--space-xl);
+    margin: var(--space-2xl) 0 var(--space-md);
+    box-shadow: var(--shadow-md);
+  }
+  .build-first h2 {
+    color: oklch(0.32 0.08 70);
+    font-size: 1rem;
+    text-transform: none;
+    letter-spacing: -0.01em;
+  }
+  .build-first p {
+    margin: var(--space-sm) 0 var(--space-md);
+    color: oklch(0.38 0.06 70);
+    font-size: 13.5px;
+  }
+  .handoff-box {
+    background: var(--ink);
+    color: oklch(0.88 0.01 260);
+    border-radius: var(--radius-sm);
+    padding: var(--space-md);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-md);
+    align-items: flex-start;
+    box-shadow: var(--shadow-lg);
+  }
+  .handoff-box pre { margin: 0; flex: 1; line-height: 1.5; }
+  .copy-btn {
+    background: var(--accent);
+    color: oklch(0.98 0.005 260);
+    border: 0;
+    border-radius: 5px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+  .copy-btn:hover { background: var(--accent-strong); }
+  .copy-btn:active { transform: scale(0.97); }
+  .copy-btn.copied { background: var(--good); }
+
+  /* Footer */
+  footer {
+    color: var(--ink-muted);
+    font-size: 12px;
+    text-align: center;
+    margin-top: var(--space-lg);
+    font-family: var(--font-mono);
+  }
+
+  /* Inline SVG defaults */
+  svg { display: block; }
+
+  /* Responsive */
+  @media (max-width: 720px) {
+    main { padding: var(--space-lg) var(--space-md) var(--space-2xl); }
+    .header-top { grid-template-columns: 1fr; }
+    .build-hints { grid-template-columns: 1fr; }
+    .build-hints dt { margin-top: var(--space-sm); }
+    .mock-grid.cols-4 { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* Reduce motion for accessibility */
+  @media (prefers-reduced-motion: reduce) {
+    .card { opacity: 1; transform: none; animation: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <!-- ============== HEADER ============== -->
+  <section class="header">
+    <div class="header-top">
+      <div>
+        <h1>{{ACCOUNT_NAME}}</h1>
+        <p class="header-subtitle">10 LWC suggestions, ranked by persona fit</p>
+      </div>
+      <div class="header-meta">
+        <span class="meta-chip"><b>Persona</b> {{PRIMARY_PERSONA}}</span>
+        <span class="meta-chip"><b>Cloud</b> {{SF_CLOUD}}</span>
+        <span class="meta-chip"><b>Generated</b> {{TIMESTAMP}}</span>
+      </div>
+    </div>
+    {{GAP_WARNINGS}}
+  </section>
+
+  <!-- ============== WORKING-SET PANEL ============== -->
+  <details class="working-set" open>
+    <summary>What I'm working with</summary>
+    <div class="ws-body">
+
+      <div class="ws-section">
+        <h4>Top persona pains</h4>
+        <ul class="pain-list">
+          <!-- Each item: <li><span class="pain-quote">"...verbatim quote..."</span><span class="pain-source">[source]</span></li> -->
+          {{PAINS_LIST}}
+        </ul>
+      </div>
+
+      <div class="ws-section">
+        <h4>Already-built LWCs</h4>
+        <ul class="lwc-list">
+          <!-- Each item: <li><b>name</b> -- purpose</li>; include skip notes here too -->
+          {{BUILT_LWCS_LIST}}
+        </ul>
+      </div>
+
+      <div class="ws-section">
+        <h4>Available data surface</h4>
+        <ul class="field-list">
+          <!-- Each item: <li class="field-pill deployed">Account.Industry</li> or <li class="field-pill blueprint">Custom__c.Score__c</li> -->
+          {{DATA_SURFACE_LIST}}
+        </ul>
+      </div>
+
+    </div>
+  </details>
+
+  <!-- ============== SUGGESTION CARDS ============== -->
+  <!-- Repeat the .card block 10 times, replacing the placeholders. -->
+  {{SUGGESTION_CARDS}}
+
+  <!-- ============== BUILD-FIRST BANNER ============== -->
+  <section class="build-first">
+    <h2>Build first: #{{BUILD_FIRST_NUM}} — {{BUILD_FIRST_NAME}}</h2>
+    <p>{{BUILD_FIRST_REASON}}</p>
+    <div class="handoff-box">
+      <pre id="handoff-prompt">{{HANDOFF_PROMPT}}</pre>
+      <button class="copy-btn" onclick="copyHandoff(this)">Copy</button>
+    </div>
+  </section>
+
+  <footer>
+    Paste the handoff prompt into a fresh session and invoke <code>oneshot-lwc-iteration</code> to build it.
+  </footer>
+
+</main>
+
+<script>
+  function copyHandoff(btn) {
+    const text = document.getElementById('handoff-prompt').textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const original = btn.textContent;
+      btn.textContent = 'Copied';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = original; btn.classList.remove('copied'); }, 1500);
+    });
+  }
+</script>
+
+</body>
+</html>
+
+<!--
+  ====================================================================
+  PER-CARD TEMPLATE  (use this 10 times to populate {{SUGGESTION_CARDS}})
+  ====================================================================
+
+  <article class="card">
+    <header class="card-header">
+      <div class="card-title">
+        <span class="card-num">#N</span>
+        <span class="card-name">{{NAME}}</span>
+        <span class="pattern-tag">{{PATTERN_NAME}}</span>
+        <span class="bucket-tag {{BUCKET_CLASS}}">{{BUCKET}}</span>
+        <span class="complexity-tag">{{COMPLEXITY}}</span>
+      </div>
+      <div class="scores">
+        <span class="score-badge">fit {{FIT}}</span>
+        <span class="score-badge">feas {{FEAS}}</span>
+        <span class="score-badge">distinct {{DISTINCT}}</span>
+        <span class="score-badge total">{{TOTAL}}/15</span>
+      </div>
+    </header>
+
+    <div class="mockup-zone tone-{{BUCKET_CLASS}}">
+      <!-- Render a tonal visual mockup here using the .mock-* primitives.
+           Use the bucket's tonal background class (tone-foundational, tone-wow, tone-creative, tone-wildcard).
+           Use inline SVG for charts. Use realistic industry-specific placeholder data.
+           Communicate the FEEL of the pattern — not just wireframe boxes. -->
+      {{MOCKUP_HTML}}
+    </div>
+
+    <dl class="build-hints">
+      <dt>Where it lives</dt>      <dd class="prose">{{LOCATION}}</dd>
+      <dt>Key visual</dt>           <dd class="prose">{{KEY_VISUAL}}</dd>
+      <dt>Design direction</dt>     <dd class="design-direction">{{DESIGN_DIRECTION}}</dd>
+      <dt>Data</dt>                 <dd>{{DATA_FIELDS}}</dd>
+      <dt>Apex shape</dt>           <dd>{{APEX_SIGNATURE}}</dd>
+      <dt>Interaction</dt>          <dd class="prose">{{INTERACTION}}</dd>
+      <!-- For Foundational cards, replace the next dt/dd with:
+           <dt>Baseline UX</dt> <dd class="prose">{{BASELINE_UX_RATIONALE}}</dd> -->
+      <dt>Persona fit</dt>          <dd class="prose">{{PERSONA}} · answers: <em>"{{PAIN_QUOTE}}"</em></dd>
+    </dl>
+
+    <p class="why">{{WHY_ITS_WOW}}</p>
+  </article>
+
+  ====================================================================
+  GAP-WARNING TEMPLATE  (use 1 per missing input, max 1 since 2+ missing fails fast)
+  ====================================================================
+
+  <div class="gap-warning">{{MESSAGE}}</div>
+
+  ====================================================================
+  MOCKUP-ZONE PRIMITIVE EXAMPLES (mix-and-match per pattern)
+  ====================================================================
+
+  KPI tile grid:
+    <div class="mock-grid cols-4">
+      <div class="mock-tile">
+        <div class="mock-tile-label">Pipeline</div>
+        <div class="mock-tile-value">$4.2M</div>
+        <div class="mock-tile-delta up">+12% vs Q3</div>
+      </div>
+      ... 3 more tiles
+    </div>
+
+  Record list:
+    <div class="mock-card">
+      <div class="mock-row">
+        <span class="mock-pill red">Stuck 32d</span>
+        <span style="flex:1">Verde Energy — Phase 2 Expansion</span>
+        <span style="font-family:var(--font-mono); font-size:12px;">$840K</span>
+      </div>
+      ... more rows
+    </div>
+
+  Funnel (inline SVG):
+    <svg viewBox="0 0 400 200" width="100%" height="200" role="img" aria-label="Conversion funnel">
+      <polygon points="20,20 380,20 340,60 60,60" fill="oklch(0.52 0.18 265)" opacity=".85" />
+      <polygon points="60,70 340,70 300,110 100,110" fill="oklch(0.52 0.18 265)" opacity=".65" />
+      <polygon points="100,120 300,120 260,160 140,160" fill="oklch(0.52 0.18 265)" opacity=".45" />
+      <polygon points="140,170 260,170 220,200 180,200" fill="oklch(0.52 0.18 265)" opacity=".25" />
+      <text x="200" y="42" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">Leads 1,240</text>
+      <text x="200" y="92" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">MQL 420</text>
+      <text x="200" y="142" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">SQL 130</text>
+      <text x="200" y="190" text-anchor="middle" fill="oklch(0.18 0.02 260)" font-size="13" font-weight="600">Won 22</text>
+    </svg>
+
+  Sparkline (inline SVG):
+    <svg viewBox="0 0 120 30" width="120" height="30">
+      <polyline fill="none" stroke="oklch(0.52 0.18 265)" stroke-width="2"
+                points="0,22 15,18 30,20 45,12 60,14 75,8 90,10 105,4 120,6" />
+    </svg>
+
+  Kanban skeleton:
+    <div class="mock-kanban">
+      <div class="mock-kanban-col">
+        <h5>Discovery (4)</h5>
+        <div class="mock-kanban-card">Acme $120K</div>
+        <div class="mock-kanban-card">Verde $840K</div>
+      </div>
+      ... more columns
+    </div>
+
+  Heatmap cell grid (CSS grid with OKLCH tinted backgrounds):
+    <div class="mock-grid cols-4" style="gap:4px">
+      <div class="mock-tile" style="background:oklch(0.9 0.06 155); padding:8px">CA<br><b>$2.1M</b></div>
+      <div class="mock-tile" style="background:oklch(0.9 0.06 70); padding:8px">TX<br><b>$1.4M</b></div>
+      <div class="mock-tile" style="background:oklch(0.9 0.06 25); padding:8px">FL<br><b>$0.6M</b></div>
+      <div class="mock-tile" style="background:oklch(0.9 0.06 230); padding:8px">NY<br><b>$1.8M</b></div>
+    </div>
+-->
